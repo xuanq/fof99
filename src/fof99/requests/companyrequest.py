@@ -9,8 +9,10 @@ class CompanyInfo(BaseRequest):
     """ 提供投资顾问的信息 """
     _uri = '/company/info'
 
-    def set_params(self, reg_code):
+    def set_params(self, reg_code='', name_cn='', name_short=''):
         self['code'] = reg_code
+        self['name_cn'] = name_cn
+        self['name_short'] = name_short
 
 
 class CompanyScale(BaseRequest):
