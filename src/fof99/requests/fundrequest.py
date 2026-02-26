@@ -11,7 +11,7 @@ class FundAdvancedList(BaseRequest):
     _filterer = lambda s, x: x['list']
 
     def set_params(self, strategy_one, strategy_two='不限', strategy_three='不限', type_=1,
-                   page=1, pagesize=10, order_by='price_date', order=1):
+                   page=1, pagesize=10, order_by='price_date', order=1, fund_state=1):
         self['strategy_one'] = strategy_one
         self['strategy_two'] = strategy_two
         self['strategy_three'] = strategy_three
@@ -20,6 +20,7 @@ class FundAdvancedList(BaseRequest):
         self['pagesize'] = pagesize
         self['order_by'] = order_by
         self['order'] = order
+        self['fund_state'] = fund_state
 
 
 class FundInfo(BaseRequest):
