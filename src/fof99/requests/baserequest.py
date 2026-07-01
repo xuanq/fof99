@@ -51,7 +51,10 @@ class BaseRequest(abc.ABC):
             res = self._filterer(res)
 
         if use_df:
-            return pd.DataFrame(res)
+            try:
+                res = pd.DataFrame(res)
+            except:
+                pass
         return res
 
     def get_debug_info(self):
