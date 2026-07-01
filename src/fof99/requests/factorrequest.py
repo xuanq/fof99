@@ -12,7 +12,7 @@ class FactorFutures(BaseRequest):
         if start_date:
             self['start_date'] = start_date
         if end_date:
-            self['end_date'] = start_date
+            self['end_date'] = end_date
 
         self['type'] = type_
         self['order'] = order

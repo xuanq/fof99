@@ -11,7 +11,7 @@ class FundAdvancedList(BaseRequest):
     _filterer = lambda s, x: x['list']
 
     def set_params(self, strategy_one, strategy_two='不限', strategy_three='不限', type_=1,
-                   page=1, pagesize=10, order_by='price_date', order=1, fund_state=1):
+                   page=1, pagesize=10, order_by='price_date', order=1, fund_state=1, fund_type=None):
         self['strategy_one'] = strategy_one
         self['strategy_two'] = strategy_two
         self['strategy_three'] = strategy_three
@@ -21,6 +21,8 @@ class FundAdvancedList(BaseRequest):
         self['order_by'] = order_by
         self['order'] = order
         self['fund_state'] = fund_state
+        if fund_type is not None:
+            self['fund_type'] = fund_type
 
 
 class FundInfo(BaseRequest):
@@ -88,7 +90,7 @@ class PersonalFundPrice(BaseRequest):
     """ 根据自建基金id，查询净值。 """
     _uri = "/personal/funds/price"
 
-    def set_params(self, fid, start_date=None, end_date=None, order_by='price_date', order=1):
+    def set_params(self, fid, start_date=None, end_date=None, order_by='price_date', order=1, per_type=1):
         self['fid'] = fid
         if start_date:
             self['start_date'] = start_date
@@ -96,6 +98,7 @@ class PersonalFundPrice(BaseRequest):
             self['end_date'] = end_date
         self['order_by'] = order_by
         self['order'] = order
+        self['per_type'] = per_type
 
 
 class MonitorLogList(BaseRequest):
@@ -203,7 +206,16 @@ class FofSubFundTrackList(BaseRequest):
     """ 查询团队各个基金列表的私募基金数据。"""
     _uri = "/fof/subfund/track/list"
 
-    def set_params(self, type_, page=1, page_size=10):
+    def set_params(self, type_, page=1, page_size=10, user_pool=""):
         self['type'] = type_
         self['page'] = page
         self['pagesize'] = page_size
+        if user_pool != "":
+            self['user_pool'] = user_pool
+
+
+class ValuationValuationList(BaseRequest):
+    _uri = "/valuation/ValuationList"
+
+    def set_params(self, code):
+        self['code'] = code

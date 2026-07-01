@@ -35,9 +35,10 @@ class CompanyFundList(BaseRequest):
     """ 提供私募管理人的旗下基金列表。 """
     _uri = '/company/fund/list'
 
-    def set_params(self, code, product_type=None, page=1, page_size=20):
+    def set_params(self, code, product_type=None, page=1, page_size=20, fund_state=0):
         self['code'] = code
         if product_type is not None:
             self['product_type'] = product_type
         self['page'] = page
         self['pagesize'] = page_size
+        self['fund_state'] = fund_state
