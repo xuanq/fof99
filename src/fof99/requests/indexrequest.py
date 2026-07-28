@@ -55,11 +55,14 @@ class IndexStockPE(BaseRequest):
     """ 提供股票指数的PE（TTM）中位数数据 """
     _uri = '/index/stockPe'
 
-    def set_params(self, start_date=None, end_date=None):
+    def set_params(self, start_date=None, end_date=None, reg_code=None, is_exneg=1):
+        self['is_exneg'] = is_exneg
         if start_date:
             self['start_date'] = start_date
         if end_date:
             self['end_date'] = end_date
+        if reg_code:
+            self['reg_code'] = reg_code
 
 
 class PrivateIndexPrice(BaseRequest):

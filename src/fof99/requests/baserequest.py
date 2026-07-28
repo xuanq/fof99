@@ -19,7 +19,6 @@ class BaseRequest(abc.ABC):
     _filterer = None
     _sign_params = True
     _url_concat_sign = False
-    _timestamp = int(time.time())
 
     def __init__(self, appid, appkey, gateway=None):
         self.set_gateway(gateway) \
@@ -29,18 +28,19 @@ class BaseRequest(abc.ABC):
 
     def do_request(self, use_df=False):
         """ 执行请求 """
-        url = urllib.parse.urljoin(self._gateway, self._uri)
+        params = self._params if isinstance(self._params, dict) else {}
+        params.setdefault("app_id", self._appid)
+        params.update({"tm": int(time.time())})
         sign_dict = {
             "app_id": self._appid
         }
-        params = self._params if isinstance(self._params, dict) else {}
         if self._sign_params:
             sign_dict.update(params)
 
-        params.setdefault("app_id", self._appid)
         sign_dict = dict(filter(lambda item: True if item[1] is not None else False, sign_dict.items()))
         params['sign'] = self._make_sign(sign_dict, self._appkey)
 
+        url = urllib.parse.urljoin(self._gateway, self._uri)
         if self._method.upper() == 'POST':
             if self._url_concat_sign:
                 url = f"{url}?app_id={self._appid}&sign={params['sign']}"
@@ -123,8 +123,8 @@ class BaseRequest(abc.ABC):
 
         res = resp.json()
         if ('error_code' not in res) \
-            or ('msg' not in res) \
-            or ('data' not in res):
+                or ('msg' not in res) \
+                or ('data' not in res):
             self._debug_info = {
                 'error_code': 500,
                 'msg': resp.text,
